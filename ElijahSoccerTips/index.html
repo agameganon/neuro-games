@@ -39,13 +39,19 @@ h1,h2,.big{font-family:"Luckiest Guy",Nunito,sans-serif;font-weight:400;margin:0
 .book::after{content:"";position:absolute;left:820px;top:0;width:120px;height:880px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(10,20,40,.3) 49%,rgba(10,20,40,.3) 51%,transparent)}
 .words{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 70px 60px 90px}
 .words .big{font-size:150px}
-.say{align-items:flex-start;text-align:left;padding:40px 54px 40px 84px}
-.say p{margin:0 0 20px;font:700 46px/1.22 Nunito,sans-serif}
+.say{align-items:flex-start;text-align:left;padding:36px 44px 36px 80px}
+.say p{margin:0 0 38px;font:700 62px/1.18 Nunito,sans-serif}
 .say p:last-child{margin:0}
-.say strong{font-weight:900;color:var(--red)}
-.fav .big{font-size:76px;margin:14px 0 0}.fav .thumbs{font-size:130px}.fav .small{font-size:44px}
-.tight p{font-size:42px}
-.small{text-wrap:balance}.small+.big{margin-top:30px!important}
+.say em{font-style:normal;font-weight:900;color:var(--red)}
+.small{text-wrap:balance}
+.small+.big{margin-top:30px!important}
+/* the book's own words, bigger than in print, so they read from the back row */
+.tip{position:absolute;left:56px;right:40px;top:44px;color:#171919;font:700 46px/1.2 Nunito,sans-serif}
+.tip p{margin:10px 0 0;text-wrap:balance}
+.tip b{font-size:34px;font-weight:900}.tip .r{color:var(--red)}.tip .g{color:#025314}
+.tip .head{font-size:62px;font-weight:900;line-height:1.08}
+.t14 .head{font-size:50px}.t14 p:last-child{max-width:340px;font-size:42px}
+.t9 .head{font-size:54px}
 .sky{position:absolute;left:60px;right:60px;top:64px;margin:0;font:800 62px/1.15 Nunito,sans-serif;color:#171919}
 
 /* a page that turns over when Elijah presses Next */
@@ -96,8 +102,22 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
       <div class="book">
         <div class="page"><img src="img/art-32.jpg" alt="Elijah and his mom write the book on a bench"></div>
         <div class="page turn">
-          <div class="face words say"><p>Hi, everyone! Before I start, I want to say a big thank you to Miss Nina for starting our book club!</p><p>I really like our book club because we get to do so many fun things.</p><p>We get to look for books, read them, read them again, and find out what we really like.</p></div>
-          <div class="face back words say"><p>We get to choose something special, make a presentation, and share it with our friends.</p><p>We can learn new things from each other, have fun together, and even make little gifts for our friends!</p><p>And because of our book club, something really special happened to me.</p><p>I became a book author!</p></div>
+          <div class="face words say"><p>Hi, everyone!</p><p>Before I start, I want to say a big <em>thank you to Miss Nina</em> for starting our <em>book club!</em></p></div>
+          <div class="face back words say"><p>I really like our book club because we get to do so many <em>fun things.</em></p><p>We get to <em>look for books,</em> read them, read them again, and find out <em>what we really like.</em></p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Thank you, Miss Nina!" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Thank you, Miss Nina!</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-32.jpg" alt="Elijah and his mom write the book on a bench"></div>
+        <div class="page turn">
+          <div class="face words say"><p>We get to choose something special, <em>make a presentation,</em> and <em>share it</em> with our friends.</p><p>We can <em>learn new things</em> from each other, have fun together, and even make <em>little gifts</em> for our friends!</p></div>
+          <div class="face back words say"><p>And because of our book club, something <em>really special</em> happened to me.</p><p>I became a <em>book author!</em></p></div>
         </div>
       </div>
     </div></div>
@@ -110,9 +130,45 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
       <div class="book">
         <div class="page"><img src="img/art-23.jpg" alt="Elijah, his friends and the coach together"></div>
         <div class="page turn">
-          <div class="face words say"><p>I love soccer. I love playing soccer, talking about soccer, and learning new things about soccer.</p><p>So my mom and I started looking for a fun soccer book.</p><p>We looked at different books. We read them and talked about them.</p><p>I wanted to find a book that I really liked and that would be fun to share with all of you.</p></div>
-          <div class="face back words say tight"><p>But guess what? I couldn't find one that I really wanted to share!</p><p>Then my mom said, “Why don't we write our own book?”</p><p>At first, I laughed. “Me? Write a book?”</p><p>But my mom said, “Why not? I'll help you!”</p><p>So we started thinking of funny ideas. We talked, laughed, and worked together.</p><p>And that's how our book was born!</p></div>
+          <div class="face words say"><p><em>I love soccer.</em></p><p>I love playing soccer, talking about soccer, and learning new things about soccer.</p><p>So my mom and I started <em>looking for a fun soccer book.</em></p></div>
+          <div class="face back words say"><p>We <em>looked</em> at different books. We <em>read</em> them and <em>talked</em> about them.</p><p>I wanted to find a book that I <em>really liked</em> and that would be <em>fun to share</em> with all of you.</p></div>
         </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="How it all started" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>How it all started</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-23.jpg" alt="Elijah, his friends and the coach together"></div>
+        <div class="page turn">
+          <div class="face words say"><p>But <em>guess what?</em></p><p>I <em>couldn't find one</em> that I really wanted to share!</p><p>Then my mom said, “Why don't we <em>write our own book?”</em></p></div>
+          <div class="face back words say"><p>At first, <em>I laughed.</em></p><p>“Me? Write a book?”</p><p>But my mom said, <em>“Why not?</em> I'll help you!”</p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="How it all started">
+    <i></i>
+    <div class="pin"><div class="stage">
+      <h2>How it all started</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-23.jpg" alt="Elijah, his friends and the coach together"></div>
+        <div class="page words say"><p>So we started thinking of <em>funny ideas.</em></p><p>We talked, laughed, and <em>worked together.</em></p><p>And that's how <em>our book was born!</em></p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Meet my book!">
+    <i></i>
+    <div class="pin"><div class="stage">
+      <h2>Meet my book!</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-01.jpg" alt="Elijah at a board, and a calm, tidy coach"><p class="sky">Me and my coach</p></div>
+        <div class="page words say"><p>My book is called: <em>How to Drive Your Soccer Coach Crazy!</em></p><p>This is <em>me,</em> and this is <em>the Coach.</em></p></div>
       </div>
     </div></div>
   </section>
@@ -124,8 +180,22 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
       <div class="book">
         <div class="page"><img src="img/art-01.jpg" alt="Elijah at a board, and a calm, tidy coach"><p class="sky">Me and my coach</p></div>
         <div class="page turn">
-          <div class="face words say"><p>My book is called: <strong>How to Drive Your Soccer Coach Crazy!</strong></p><p>This is me, and this is the Coach.</p><p>In my book, I give 13 terrible soccer tips.</p><p>And the Coach tries to explain what we should really do.</p><p>But I think I'm driving him a little crazy!</p></div>
+          <div class="face words say"><p>In my book, I give <em>13 terrible soccer tips.</em></p><p>And the Coach tries to explain <em>what we should really do.</em></p><p>But I think I'm driving him <em>a little crazy!</em></p></div>
           <div class="face back "><img src="img/art-27.jpg" alt="The coach lies on the grass with wild hair"><p class="sky">Just look at his hair!</p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Let's play a game!" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Let's play a game!</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-07.jpg" alt="The coach and the team play with cones"></div>
+        <div class="page turn">
+          <div class="face words say"><p>Today, I don't want to just tell you about my book.</p><p>I want to <em>play a game with you!</em></p></div>
+          <div class="face back words say"><p>I'll <em>read you some soccer tips</em> from my book.</p><p>You have to decide if they are <em>good tips</em> or <em>bad tips.</em></p></div>
         </div>
       </div>
     </div></div>
@@ -137,7 +207,7 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
       <h2>Let's play a game!</h2>
       <div class="book">
         <div class="page"><img src="img/art-07.jpg" alt="The coach and the team play with cones"></div>
-        <div class="page words say"><p>Today, I don't want to just tell you about my book. I want to play a game with you!</p><p>I'll read you some soccer tips from my book. You have to decide if they are good tips or bad tips.</p><p>Thumbs up if you agree. Thumbs down if you don't agree.</p><p>Then we'll see what Coach thinks! Are you ready? Let's play!</p></div>
+        <div class="page words say"><p><em>Thumbs up</em> 👍 if you agree.</p><p><em>Thumbs down</em> 👎 if you don't agree.</p><p>Then we'll see <em>what Coach thinks!</em></p><p>Are you ready? <em>Let's play!</em></p></div>
       </div>
     </div></div>
   </section>
@@ -147,10 +217,10 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
     <div class="pin"><div class="stage">
       <h2>Good tip or bad tip?</h2>
       <div class="book">
-        <div class="page"><img src="img/page-10.jpg" alt="Tip 5. Elijah says: Never pass the ball!"></div>
+        <div class="page"><img src="img/art-10.jpg" alt=""><div class="tip t10"><b class="r">TIP 5 &nbsp;•&nbsp; ELIJAH SAYS:</b><p class="head">Never pass the ball!</p><p>Your mom paid for YOU to play!</p></div></div>
         <div class="page turn">
           <div class="face words ask-class"><p class="big">Do you really think that's a good idea?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's see what Coach says!</p></div>
-          <div class="face back "><img src="img/page-11.jpg" alt="Coach says: Pass the ball!"></div>
+          <div class="face back "><img src="img/art-11.jpg" alt=""><div class="tip t11"><b class="g">COACH SAYS:</b><p class="head">Pass the ball!</p><p>Soccer is a team game. Nobody wins alone!</p></div></div>
         </div>
       </div>
     </div></div>
@@ -161,10 +231,10 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
     <div class="pin"><div class="stage">
       <h2>Good tip or bad tip?</h2>
       <div class="book">
-        <div class="page"><img src="img/page-12.jpg" alt="Tip 6. Elijah says: Save your energy!"></div>
+        <div class="page"><img src="img/art-12.jpg" alt=""><div class="tip t12"><b class="r">TIP 6 &nbsp;•&nbsp; ELIJAH SAYS:</b><p class="head">Save your energy!</p><p>If the ball is far away, lie down on the grass!</p></div></div>
         <div class="page turn">
-          <div class="face words ask-class"><p class="big">Is this a good tip?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">What do you think? Let's ask Coach!</p></div>
-          <div class="face back "><img src="img/page-13.jpg" alt="Coach says: Keep moving!"></div>
+          <div class="face words ask-class"><p class="big">Is this a good tip?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's ask Coach!</p></div>
+          <div class="face back "><img src="img/art-13.jpg" alt=""><div class="tip t13"><b class="g">COACH SAYS:</b><p class="head">Keep moving!</p><p>Good players are always ready for the ball!</p></div></div>
         </div>
       </div>
     </div></div>
@@ -175,10 +245,10 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
     <div class="pin"><div class="stage">
       <h2>Good tip or bad tip?</h2>
       <div class="book">
-        <div class="page"><img src="img/page-14.jpg" alt="Tip 7. Elijah says: Always argue with the referee!"></div>
+        <div class="page"><img src="img/art-14.jpg" alt=""><div class="tip t14"><b class="r">TIP 7 &nbsp;•&nbsp; ELIJAH SAYS:</b><p class="head">Always argue with the referee!</p><p>Maybe he doesn't know the rules!</p></div></div>
         <div class="page turn">
           <div class="face words ask-class"><p class="big">Do you agree with me?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Would Coach agree? Let's see!</p></div>
-          <div class="face back "><img src="img/page-15.jpg" alt="Coach says: Respect the referee."></div>
+          <div class="face back "><img src="img/art-15.jpg" alt=""><div class="tip t15"><b class="g">COACH SAYS:</b><p class="head">Respect the referee.</p><p>Even when you think he's wrong.</p></div></div>
         </div>
       </div>
     </div></div>
@@ -189,10 +259,10 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
     <div class="pin"><div class="stage">
       <h2>Good tip or bad tip?</h2>
       <div class="book">
-        <div class="page"><img src="img/page-16.jpg" alt="Tip 8. Elijah says: Celebrate every goal!"></div>
+        <div class="page"><img src="img/art-16.jpg" alt=""><div class="tip t16"><b class="r">TIP 8 &nbsp;•&nbsp; ELIJAH SAYS:</b><p class="head">Celebrate every goal!</p><p>Even when the other team scores!</p></div></div>
         <div class="page turn">
           <div class="face words ask-class"><p class="big">What do you think?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's ask Coach!</p></div>
-          <div class="face back "><img src="img/page-17.jpg" alt="Coach says: We celebrate OUR goals."></div>
+          <div class="face back "><img src="img/art-17.jpg" alt=""><div class="tip t17"><b class="g">COACH SAYS:</b><p class="head">We celebrate OUR goals!</p></div></div>
         </div>
       </div>
     </div></div>
@@ -203,10 +273,10 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
     <div class="pin"><div class="stage">
       <h2>Good tip or bad tip?</h2>
       <div class="book">
-        <div class="page"><img src="img/page-20.jpg" alt="Tip 10. Elijah says: Playing defense? Then DEFEND yourself!"></div>
+        <div class="page"><img src="img/art-20.jpg" alt=""><div class="tip t20"><b class="r">TIP 10 &nbsp;•&nbsp; ELIJAH SAYS:</b><p class="head">Playing defense? Then DEFEND yourself!</p><p>Especially from the ball!</p></div></div>
         <div class="page turn">
           <div class="face words ask-class"><p class="small">I play defense, so I know this one!</p><p class="big">Is this a good tip?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's see!</p></div>
-          <div class="face back "><img src="img/page-21.jpg" alt="Coach says: Defense means you STOP the ball."></div>
+          <div class="face back "><img src="img/art-21.jpg" alt=""><div class="tip t21"><b class="g">COACH SAYS:</b><p class="head">Defense means you STOP the ball.</p><p>Be brave! The ball doesn't bite!</p></div></div>
         </div>
       </div>
     </div></div>
@@ -217,10 +287,10 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
     <div class="pin"><div class="stage">
       <h2>Good tip or bad tip?</h2>
       <div class="book">
-        <div class="page"><img src="img/page-24.jpg" alt="Tip 12. Elijah says: You're a striker? Go backwards!"></div>
+        <div class="page"><img src="img/art-24.jpg" alt=""><div class="tip t24"><b class="r">TIP 12 &nbsp;•&nbsp; ELIJAH SAYS:</b><p class="head">You're a striker? Go backwards!</p></div></div>
         <div class="page turn">
           <div class="face words ask-class"><p class="small">Here's another funny tip.</p><p class="big">Good idea or bad idea?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's see!</p></div>
-          <div class="face back "><img src="img/page-25.jpg" alt="Coach says: Strikers go FORWARD!"></div>
+          <div class="face back "><img src="img/art-25.jpg" alt=""><div class="tip t25"><b class="g">COACH SAYS:</b><p class="head">Strikers go FORWARD!</p><p>That's where the goals are!</p></div></div>
         </div>
       </div>
     </div></div>
@@ -231,33 +301,39 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
     <div class="pin"><div class="stage">
       <h2>My favorite page</h2>
       <div class="book">
-        <div class="page"><img src="img/page-08.jpg" alt="Tip 4. Elijah says: Something went wrong? Lie down and cry!"></div>
+        <div class="page"><img src="img/art-08.jpg" alt=""><div class="tip t8"><b class="r">TIP 4 &nbsp;•&nbsp; ELIJAH SAYS:</b><p class="head">Something went wrong? Lie down and cry!</p></div></div>
         <div class="page turn">
-          <div class="face words ask-class fav"><p class="small">This is one of my favorite pages because it's actually about me.</p><p class="big">Do you agree with me?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">I used to do that when I made a mistake during a soccer game.</p></div>
-          <div class="face back "><img src="img/page-09.jpg" alt="Coach says: Everybody makes mistakes."></div>
+          <div class="face words ask-class"><p class="small">This is one of my favorite pages because it's about me.</p><p class="big">Do you agree with me?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div></div>
+          <div class="face back "><img src="img/art-09.jpg" alt=""><div class="tip t9"><b class="g">COACH SAYS:</b><p class="head">Everybody makes mistakes.</p><p>Get up, shake it off, and keep playing!</p></div></div>
         </div>
       </div>
     </div></div>
   </section>
 
-  <section class="slide " aria-label="I keep playing">
-    <i></i>
+  <section class="slide " aria-label="My favorite page" style=--screens:2>
+    <i></i><i style=top:100vh></i>
     <div class="pin"><div class="stage">
       <h2>My favorite page</h2>
       <div class="book">
         <div class="page"><img src="img/art-09.jpg" alt="The coach helps Elijah get up"></div>
-        <div class="page words say"><p>But I learned something important. Everybody makes mistakes. And that's okay!</p><p>Now, when I make a mistake, I get up, try again, and keep playing.</p></div>
+        <div class="page turn">
+          <div class="face words say"><p>I used to do that when I <em>made a mistake</em> during a soccer game.</p><p>But I <em>learned something important.</em></p></div>
+          <div class="face back words say"><p>Everybody makes mistakes. And <em>that's okay!</em></p><p>Now, when I make a mistake, I <em>get up, try again, and keep playing.</em></p></div>
+        </div>
       </div>
     </div></div>
   </section>
 
-  <section class="slide " aria-label="My little secret">
-    <i></i>
+  <section class="slide " aria-label="My little secret" style=--screens:2>
+    <i></i><i style=top:100vh></i>
     <div class="pin"><div class="stage">
       <h2>My little secret</h2>
       <div class="book">
         <div class="page"><img src="img/art-28.jpg" alt="Elijah winks with a finger on his lips"></div>
-        <div class="page words say"><p>There is also a big secret at the end of my book. Do you want to know what it is?</p><p>Sorry! I'm not telling you! You'll have to read the book to find out!</p></div>
+        <div class="page turn">
+          <div class="face words say"><p>There is also a <em>big secret</em> at the end of my book.</p><p>Do you want to know <em>what it is?</em></p></div>
+          <div class="face back words say"><p>Sorry! <em>I'm not telling you!</em></p><p>You'll have to <em>read the book</em> to find out!</p></div>
+        </div>
       </div>
     </div></div>
   </section>
@@ -269,8 +345,22 @@ button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
       <div class="book">
         <div class="page"><img src="img/cover.jpg" alt="Book cover"></div>
         <div class="page turn">
-          <div class="face words say"><p>My book has 13 tips. Today I told you only 7. Do you want to know the other 6?</p><p>I'm leaving my book right here, so you can read it yourself!</p><p>Now it's your turn! Can you think of a really terrible soccer tip?</p></div>
-          <div class="face back words say"><p>I hope you had fun today!</p><p>I really enjoyed making this book with my mom, and I'm so happy I got to share it with you.</p><p>Thank you again, Miss Nina, for our book club. Without you, I might never have written my own book!</p><p>And thank you, everyone, for listening and playing with me!</p></div>
+          <div class="face words say"><p>My book has <em>13 tips.</em> Today I told you <em>only 7.</em></p><p>Do you want to know <em>the other 6?</em></p><p><em>I'm leaving my book right here,</em> so you can read it yourself!</p></div>
+          <div class="face back words say"><p>Now it's <em>your turn!</em></p><p>Can you think of a <em>really terrible soccer tip?</em></p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Thank you, everyone!" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Thank you, everyone!</h2>
+      <div class="book">
+        <div class="page"><img src="img/cover.jpg" alt="Book cover"></div>
+        <div class="page turn">
+          <div class="face words say"><p>I hope you <em>had fun</em> today!</p><p>I really enjoyed <em>making this book with my mom,</em> and I'm so happy I got to <em>share it with you.</em></p></div>
+          <div class="face back words say"><p><em>Thank you again, Miss Nina,</em> for our book club.</p><p>Without you, I might never have written my own book!</p><p>And <em>thank you, everyone,</em> for listening and playing with me!</p></div>
         </div>
       </div>
     </div></div>
