@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elijah Knows Best!</title>
+<!-- By link only: keep out of search, do not link to this page from the site -->
+<meta name="robots" content="noindex, nofollow, noimageindex, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:"Luckiest Guy";src:url(fonts/luckiest-guy.woff2) format("woff2")}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000}
+:root{--pitch:#2c7a36;--pitch-dark:#276f31;--chalk:#fff;--navy:#0d1b3d;--red:#ce0b0b;--shirt:#ffe11f;--sheet:#fffdf4}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0}
+body{background:fixed repeating-linear-gradient(90deg,var(--pitch) 0 12.5vw,var(--pitch-dark) 12.5vw 25vw);font-family:Nunito,system-ui,sans-serif;color:var(--navy)}
+/* one screen per scroll; a slide with a turning page is two screens tall and stays put while the page turns */
+.slide{position:relative;height:calc(var(--screens,1)*100vh)}
+.slide>i{position:absolute;left:0;width:1px;height:100vh;scroll-snap-align:start;scroll-snap-stop:always}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden}
+/* everything is laid out on a 1920 x 1080 stage and scaled to the screen */
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k,1))}
+.chalk{position:absolute;pointer-events:none;border:7px solid rgba(255,255,255,.5)}
+.chalk.line{left:956px;top:-1500px;height:4080px;border-width:0 0 0 7px}
+.chalk.ring{left:360px;top:-80px;width:1200px;height:1200px;border-radius:50%}
+
+h1,h2,.big{font-family:"Luckiest Guy",Nunito,sans-serif;font-weight:400;margin:0;line-height:1.02;letter-spacing:.01em}
+.stage>h2{position:absolute;left:0;right:0;top:32px;text-align:center;font-size:76px;color:var(--chalk)}
+
+/* the open book: two square pages */
+.book{position:absolute;left:80px;top:118px;width:1760px;height:880px;display:flex;perspective:3200px}
+.tall .book{top:64px}
+.page{position:relative;width:880px;height:880px;flex:none;background:var(--sheet);box-shadow:0 14px 0 -4px #d9d3bd,0 26px 30px rgba(0,30,8,.45)}
+.page:first-child{border-radius:14px 0 0 14px}
+.page:last-child{border-radius:0 14px 14px 0}
+.page img,.face img{display:block;width:100%;height:100%;border-radius:inherit}
+.book::after{content:"";position:absolute;left:820px;top:0;width:120px;height:880px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(10,20,40,.3) 49%,rgba(10,20,40,.3) 51%,transparent)}
+.words{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 70px 60px 90px}
+.words .big{font-size:150px}
+.say{align-items:flex-start;text-align:left;padding:40px 54px 40px 84px}
+.say p{margin:0 0 20px;font:700 46px/1.22 Nunito,sans-serif}
+.say p:last-child{margin:0}
+.say strong{font-weight:900;color:var(--red)}
+.fav .big{font-size:76px;margin:14px 0 0}.fav .thumbs{font-size:130px}.fav .small{font-size:44px}
+.tight p{font-size:42px}
+.small{text-wrap:balance}.small+.big{margin-top:30px!important}
+.sky{position:absolute;left:60px;right:60px;top:64px;margin:0;font:800 62px/1.15 Nunito,sans-serif;color:#171919}
+
+/* a page that turns over when Elijah presses Next */
+.turn{transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,.05,.2,1);box-shadow:none}
+.turn .face{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--sheet);box-shadow:0 26px 30px rgba(0,30,8,.45)}
+.turn .back{transform:rotateY(180deg);border-radius:0 14px 14px 0}
+.turn.done{transform:rotateY(180deg)}
+.face .big{font-size:118px}
+.ask-class .big{font-size:96px}
+.thumbs{font-size:190px;line-height:1.35;display:flex;gap:40px}
+.ask-class .small{margin:14px 0 0;font:800 50px/1.18 Nunito,sans-serif}
+
+
+.closed{position:absolute;border-radius:6px 18px 18px 6px;box-shadow:14px 14px 0 -2px #e9e4d2,16px 16px 0 -1px #b9b39c,30px 40px 50px rgba(0,30,8,.5)}
+.first .closed{left:490px;top:50px;width:940px;height:940px}
+.last .closed{left:150px;top:150px;width:740px;height:740px;transform:rotate(-4deg)}
+.last .ask{position:absolute;left:960px;right:70px;top:190px;color:var(--chalk);text-align:center}
+.last .ask h2{font-size:140px;color:var(--shirt)}
+.last .ask p{margin:60px 0 0;font:800 84px/1.18 Nunito,sans-serif}
+
+/* the ball rolls along the line: where we are in the talk */
+#bar{position:fixed;z-index:1;pointer-events:none}
+nav{pointer-events:auto;position:absolute;left:80px;right:80px;bottom:8px;height:62px;display:flex;align-items:center;gap:26px;color:var(--chalk)}
+nav button{font:800 28px/1 Nunito,sans-serif;color:var(--chalk);background:var(--pitch-dark);border:3px solid rgba(255,255,255,.75);border-radius:12px;padding:0 24px;height:54px;cursor:pointer}
+nav button:hover{background:#1d5a26}
+nav button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:6px solid var(--shirt);outline-offset:3px}
+.track{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.75)}
+.ball{position:absolute;top:-19px;left:calc(var(--p,0)*(100% - 44px));width:44px;height:44px;transition:left .5s;transform:rotate(calc(var(--p,0)*1080deg));transition-property:left,transform}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="slide first" aria-label="Elijah Knows Best!">
+    <i></i>
+    <div class="pin"><div class="stage">
+      <div class="chalk line"></div><div class="chalk ring"></div>
+      <h1 style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Elijah Knows Best!</h1>
+      <img class="closed" src="img/cover.jpg" alt="Book cover: Elijah Knows Best! How to Drive Your Soccer Coach Crazy">
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Thank you, Miss Nina!" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Thank you, Miss Nina!</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-23.jpg" alt="Elijah, his friends and the coach together"></div>
+        <div class="page turn">
+          <div class="face words say"><p>Hi, everyone! Before I start, I want to say a big thank you to Miss Nina for starting our book club!</p><p>I really like our book club because we get to do so many fun things.</p><p>We get to look for books, read them, read them again, and find out what we really like.</p></div>
+          <div class="face back words say"><p>We get to choose something special, make a presentation, and share it with our friends.</p><p>We can learn new things from each other, have fun together, and even make little gifts for our friends!</p><p>And because of our book club, something really special happened to me.</p><p>I became a book author!</p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="How it all started" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>How it all started</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-32.jpg" alt="Elijah and his mom write the book on a bench"></div>
+        <div class="page turn">
+          <div class="face words say"><p>I love soccer. I love playing soccer, talking about soccer, and learning new things about soccer.</p><p>So my mom and I started looking for a fun soccer book.</p><p>We looked at different books. We read them and talked about them.</p><p>I wanted to find a book that I really liked and that would be fun to share with all of you.</p></div>
+          <div class="face back words say tight"><p>But guess what? I couldn't find one that I really wanted to share!</p><p>Then my mom said, “Why don't we write our own book?”</p><p>At first, I laughed. “Me? Write a book?”</p><p>But my mom said, “Why not? I'll help you!”</p><p>So we started thinking of funny ideas. We talked, laughed, and worked together.</p><p>And that's how our book was born!</p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Meet my book!" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Meet my book!</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-01.jpg" alt="Elijah at a board, and a calm, tidy coach"><p class="sky">Me and my coach</p></div>
+        <div class="page turn">
+          <div class="face words say"><p>My book is called: <strong>How to Drive Your Soccer Coach Crazy!</strong></p><p>This is me, and this is the Coach.</p><p>In my book, I give 13 terrible soccer tips.</p><p>And the Coach tries to explain what we should really do.</p><p>But I think I'm driving him a little crazy!</p></div>
+          <div class="face back "><img src="img/art-27.jpg" alt="The coach lies on the grass with wild hair"><p class="sky">Just look at his hair!</p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Let's play a game!">
+    <i></i>
+    <div class="pin"><div class="stage">
+      <h2>Let's play a game!</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-07.jpg" alt="The coach and the team play with cones"></div>
+        <div class="page words say"><p>Today, I don't want to just tell you about my book. I want to play a game with you!</p><p>I'll read you some soccer tips from my book. You have to decide if they are good tips or bad tips.</p><p>Thumbs up if you agree. Thumbs down if you don't agree.</p><p>Then we'll see what Coach thinks! Are you ready? Let's play!</p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Tip 5" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Good tip or bad tip?</h2>
+      <div class="book">
+        <div class="page"><img src="img/page-10.jpg" alt="Tip 5. Elijah says: Never pass the ball!"></div>
+        <div class="page turn">
+          <div class="face words ask-class"><p class="big">Do you really think that's a good idea?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's see what Coach says!</p></div>
+          <div class="face back "><img src="img/page-11.jpg" alt="Coach says: Pass the ball!"></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Tip 6" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Good tip or bad tip?</h2>
+      <div class="book">
+        <div class="page"><img src="img/page-12.jpg" alt="Tip 6. Elijah says: Save your energy!"></div>
+        <div class="page turn">
+          <div class="face words ask-class"><p class="big">Is this a good tip?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">What do you think? Let's ask Coach!</p></div>
+          <div class="face back "><img src="img/page-13.jpg" alt="Coach says: Keep moving!"></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Tip 7" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Good tip or bad tip?</h2>
+      <div class="book">
+        <div class="page"><img src="img/page-14.jpg" alt="Tip 7. Elijah says: Always argue with the referee!"></div>
+        <div class="page turn">
+          <div class="face words ask-class"><p class="big">Do you agree with me?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Would Coach agree? Let's see!</p></div>
+          <div class="face back "><img src="img/page-15.jpg" alt="Coach says: Respect the referee."></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Tip 8" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Good tip or bad tip?</h2>
+      <div class="book">
+        <div class="page"><img src="img/page-16.jpg" alt="Tip 8. Elijah says: Celebrate every goal!"></div>
+        <div class="page turn">
+          <div class="face words ask-class"><p class="big">What do you think?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's ask Coach!</p></div>
+          <div class="face back "><img src="img/page-17.jpg" alt="Coach says: We celebrate OUR goals."></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Tip 10" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Good tip or bad tip?</h2>
+      <div class="book">
+        <div class="page"><img src="img/page-20.jpg" alt="Tip 10. Elijah says: Playing defense? Then DEFEND yourself!"></div>
+        <div class="page turn">
+          <div class="face words ask-class"><p class="small">I play defense, so I know this one!</p><p class="big">Is this a good tip?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's see!</p></div>
+          <div class="face back "><img src="img/page-21.jpg" alt="Coach says: Defense means you STOP the ball."></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Tip 12" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Good tip or bad tip?</h2>
+      <div class="book">
+        <div class="page"><img src="img/page-24.jpg" alt="Tip 12. Elijah says: You're a striker? Go backwards!"></div>
+        <div class="page turn">
+          <div class="face words ask-class"><p class="small">Here's another funny tip.</p><p class="big">Good idea or bad idea?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">Let's see!</p></div>
+          <div class="face back "><img src="img/page-25.jpg" alt="Coach says: Strikers go FORWARD!"></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Tip 4" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>My favorite page</h2>
+      <div class="book">
+        <div class="page"><img src="img/page-08.jpg" alt="Tip 4. Elijah says: Something went wrong? Lie down and cry!"></div>
+        <div class="page turn">
+          <div class="face words ask-class fav"><p class="small">This is one of my favorite pages because it's actually about me.</p><p class="big">Do you agree with me?</p><div class="thumbs" role="img" aria-label="Thumbs up or thumbs down"><span>👍</span><span>👎</span></div><p class="small">I used to do that when I made a mistake during a soccer game.</p></div>
+          <div class="face back "><img src="img/page-09.jpg" alt="Coach says: Everybody makes mistakes."></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="I keep playing">
+    <i></i>
+    <div class="pin"><div class="stage">
+      <h2>My favorite page</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-09.jpg" alt="The coach helps Elijah get up"></div>
+        <div class="page words say"><p>But I learned something important. Everybody makes mistakes. And that's okay!</p><p>Now, when I make a mistake, I get up, try again, and keep playing.</p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="My little secret">
+    <i></i>
+    <div class="pin"><div class="stage">
+      <h2>My little secret</h2>
+      <div class="book">
+        <div class="page"><img src="img/art-28.jpg" alt="Elijah winks with a finger on his lips"></div>
+        <div class="page words say"><p>There is also a big secret at the end of my book. Do you want to know what it is?</p><p>Sorry! I'm not telling you! You'll have to read the book to find out!</p></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide " aria-label="Thank you, everyone!" style=--screens:2>
+    <i></i><i style=top:100vh></i>
+    <div class="pin"><div class="stage">
+      <h2>Thank you, everyone!</h2>
+      <div class="book">
+        <div class="page"><img src="img/cover.jpg" alt="Book cover"></div>
+        <div class="page turn">
+          <div class="face words say"><p>My book has 13 tips. Today I told you only 7. Do you want to know the other 6?</p><p>I'm leaving my book right here, so you can read it yourself!</p><p>Now it's your turn! Can you think of a really terrible soccer tip?</p></div>
+          <div class="face back words say"><p>I hope you had fun today!</p><p>I really enjoyed making this book with my mom, and I'm so happy I got to share it with you.</p><p>Thank you again, Miss Nina, for our book club. Without you, I might never have written my own book!</p><p>And thank you, everyone, for listening and playing with me!</p></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="slide last" aria-label="Do you have any questions?">
+    <i></i>
+    <div class="pin"><div class="stage">
+      <img class="closed" src="img/cover.jpg" alt="Book cover">
+      <div class="ask"><h2>Thank you, everyone!</h2><p>Do you have any questions?</p></div>
+    </div></div>
+  </section>
+
+</main>
+<div id="bar" class="stage">
+  <nav aria-label="Slides">
+    <button id="prev" type="button">Back</button>
+    <div class="track" aria-hidden="true"><svg class="ball" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff" stroke="#111" stroke-width="3"/><path d="M22 13l8.5 6.200-3.200 10h-10.600l-3.200-10z" fill="#111"/><path d="M22 13V3M30.500 19.200L40 16M27.300 29.200L33 37M16.700 29.200L11 37M13.500 19.200L4 16" stroke="#111" stroke-width="3"/></svg></div>
+    <button id="next" type="button">Next</button>
+    <button id="full" type="button">Full screen</button>
+  </nav>
+</div>
+<script>
+const $ = id => document.getElementById(id), root = document.documentElement;
+const slides = [...document.querySelectorAll('.slide')];
+const total = slides.reduce((n, s) => n + s.querySelectorAll(':scope>i').length, 0);
+let at = Math.min(Math.max(parseInt(location.hash.slice(1), 10) || 1, 1), total) - 1, goal = null, timer;
+
+// which screen is showing: turn its page, roll the ball
+function show() {
+  let first = 0;
+  for (const s of slides) {
+    s.querySelector('.turn')?.classList.toggle('done', at > first);
+    first += s.querySelectorAll(':scope>i').length;
+  }
+  root.style.setProperty('--p', at / (total - 1));
+  $('prev').disabled = at === 0;
+  $('next').disabled = at === total - 1;
+  history.replaceState(null, '', '#' + (at + 1));
+}
+function go(to, behavior = 'smooth') {
+  goal = Math.min(Math.max(to, 0), total - 1);
+  scrollTo({ top: goal * innerHeight, behavior });
+}
+const step = d => go((goal ?? at) + d);
+function full() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else root.requestFullscreen?.().catch(() => {});
+}
+function fit() {
+  root.style.setProperty('--k', Math.min(innerWidth / 1920, innerHeight / 1080));
+  go(at, 'instant');
+}
+let height = 0;
+addEventListener('resize', () => { height = innerHeight; fit(); });
+addEventListener('scroll', () => {
+  clearTimeout(timer); timer = setTimeout(() => goal = null, 160);
+  if (height !== innerHeight) return; // the window is changing size: keep the same screen
+  const now = Math.min(Math.max(Math.round(scrollY / innerHeight), 0), total - 1);
+  if (now !== at) { at = now; show(); }
+}, { passive: true });
+addEventListener('keydown', e => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest?.('button') && (e.key === ' ' || e.key === 'Enter')) return;
+  const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ' ': 1, Enter: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1, Backspace: -1 }[e.key];
+  if (d) { e.preventDefault(); step(d); }
+  else if (e.key === 'Home') { e.preventDefault(); go(0); }
+  else if (['f', 'F', 'F5'].includes(e.key)) { e.preventDefault(); full(); } // F5 is the Start button on many clickers
+});
+for (const [id, fn] of [['prev', () => step(-1)], ['next', () => step(1)], ['full', full]])
+  $(id).addEventListener('click', e => { fn(); if (e.detail) $(id).blur(); });
+if (!root.requestFullscreen) $('full').hidden = true;
+document.addEventListener('fullscreenchange', () => $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen');
+history.scrollRestoration = 'manual';
+height = innerHeight; fit(); show();
+</script>
+</body>
+</html>
