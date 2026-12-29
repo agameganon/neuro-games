@@ -118,3 +118,5 @@ dialog h2{font-size:30px;padding-right:48px}dialog h2:focus-visible{outline:0}
 @media(max-width:480px){:root .motto{font-size:clamp(22px,6.6vw,28px)}:root[lang=ru] .motto{font-size:clamp(17px,5.05vw,21px)}}
 @media(max-width:480px){.top{gap:4px 8px}.logo{font-size:23px}.logo sup{font-size:9px;margin-left:2px}.top .btn.small{padding:8px 15px}}
 @media(max-width:375px){.top .btn.small{padding:8px 11px;font-size:15px}}
+.promise{margin:0 0 20px;text-wrap:balance}.promise b{font-size:clamp(25px,3.6vw,38px);font-weight:900;line-height:1.2;color:#C64A35}
+.premium .lead{margin:0 0 14px}.premium h1 sup{font-size:.28em;vertical-align:super;margin-left:.15em}
