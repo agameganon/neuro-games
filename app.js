@@ -144,7 +144,15 @@ function talk() {
   };
 }
 const GAMES = {quiz, move, talk};
-$('.cards').onclick = e => { const b = e.target.closest('[data-game]'); if (b) GAMES[b.dataset.game](); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-game]'); if (b) GAMES[b.dataset.game](); });
+
+/* the drawn child on the home page: moves only while it is on the screen and no game is open */
+const WHO = {quiz: 'wonder', move: 'jack', talk: 'speak', demo: 'circleline'}, seen = new Set();
+const paint = (el, s) => { el.firstChild.innerHTML = MOVES.draw(WHO[el.dataset.who], s); };
+const eyes = new IntersectionObserver(es => es.forEach(x => seen[x.isIntersecting ? 'add' : 'delete'](x.target)));
+for (const el of document.querySelectorAll('.who')) { el.innerHTML = '<svg viewBox="0 -14 306 332" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>'; paint(el, .4); eyes.observe(el); }
+const alive = now => { if (!still.matches && !dlg.open) seen.forEach(el => paint(el, now / 1000)); requestAnimationFrame(alive); };
+requestAnimationFrame(alive);
 
 let saved; try { saved = localStorage.getItem('pik-lang'); } catch {}
 setLang(saved === 'ru' ? 'ru' : 'en');

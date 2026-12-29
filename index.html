@@ -10,16 +10,16 @@
 <meta property="og:image" content="https://pumpitkid.com/img/bench.jpg">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800;900&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202612282029">
 </head>
 <body>
 <header class="top">
   <a class="logo" href="#home" aria-label="PumpItKid">Pump<i>It</i><b>Kid</b></a>
   <nav>
     <a href="#play"><span lang="en">Activities</span><span lang="ru">Занятия</span></a>
-    <a href="#products"><span lang="en">Books &amp; gifts</span><span lang="ru">Книги и подарки</span></a>
     <a href="#premium">Premium</a>
     <a href="#about"><span lang="en">About</span><span lang="ru">О нас</span></a>
+    <a href="#products"><span lang="en">Books &amp; gifts</span><span lang="ru">Книги и подарки</span></a>
   </nav>
   <div class="langs"><button type="button" data-l="en" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-l="ru" aria-label="Русский">RU</button></div>
   <a class="btn navy small" href="#play"><span lang="en">Let’s play</span><span lang="ru">Играть</span></a>
@@ -29,12 +29,12 @@
 <section class="hero" id="home">
   <div class="wrap">
     <div class="say">
-      <p class="kick"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M4 27l10-5M9 11l9 6M24 3l2 10M39 9l-6 6" fill="none" stroke="#E2614B" stroke-width="4" stroke-linecap="round"/></svg><span lang="en">Brain &amp; body games for families</span><span lang="ru">Игры для ума и тела для всей семьи</span></p>
-      <h1><span lang="en"><em>Learn.</em> <em class="c">Move.</em> <em class="b">Earn.</em> <em class="u">Grow.</em></span><span lang="ru"><em>Учись.</em> <em class="c">Двигайся.</em> <em class="b">Копи.</em> <em class="u">Расти.</em></span></h1>
-      <p><span lang="en">Quizzes, movement games and role-play. In just a few minutes, kids can practice focusing, coordinating their movements and speaking up for themselves. Every game earns Pump It Coins.</span><span lang="ru">Викторины, игры с движением и сценки. Всего за несколько минут ребёнок тренирует внимание и координацию и учится уверенно говорить за себя. За каждую игру он получает Pump It Coins.</span></p>
+      <h1><span lang="en">Brain &amp; body games for the whole family</span><span lang="ru">Игры для ума и тела для всей семьи</span></h1>
+      <p class="motto"><span lang="en"><em>Learn.</em> <em class="c">Move.</em> <em class="b">Earn.</em> <em class="u">Grow.</em></span><span lang="ru"><em>Учись.</em> <em class="c">Двигайся.</em> <em class="b">Копи.</em> <em class="u">Расти.</em></span></p>
+      <p><span lang="en">PumpItKid is a free website where kids and parents play together: quizzes, movement games and role-play. A few minutes to practice focus, coordination and speaking up.</span><span lang="ru">PumpItKid — бесплатный сайт, где дети и родители играют вместе: викторины, игры с движением и сценки. Всего несколько минут, чтобы потренировать внимание, координацию и умение говорить за себя.</span></p>
       <div class="row">
         <a class="btn" href="#play"><span lang="en">Choose a game</span><span lang="ru">Выбрать игру</span> ↓</a>
-        <a class="ul" href="#products"><span lang="en">Books &amp; gifts</span><span lang="ru">Книги и подарки</span></a>
+        <a class="ul" href="#inside"><span lang="en">What’s inside</span><span lang="ru">Что внутри</span></a>
       </div>
     </div>
     <div class="pics">
@@ -52,46 +52,72 @@
 <section class="play" id="play">
   <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#E3EEF8" d="M0 26Q700 40 1440 2V41H0Z"/></svg>
   <div class="wrap">
-    <p class="eye"><span lang="en">Try it together</span><span lang="ru">Попробуйте вместе</span></p>
     <div class="playhead">
       <h2><span lang="en">What will you play today?</span><span lang="ru">Во что сегодня поиграем?</span></h2>
       <p class="purse" aria-live="polite"><i aria-hidden="true">P</i><strong id="coins">0</strong> Pump It Coins</p>
     </div>
+    <ol class="how">
+      <li><b><span lang="en">Play</span><span lang="ru">Играй</span></b> <span lang="en">Pick a game and invite Mom, Dad or a friend.</span><span lang="ru">Выбери игру и позови маму, папу или друга.</span></li>
+      <li><b><span lang="en">Earn coins</span><span lang="ru">Зарабатывай монетки</span></b> <span lang="en">Every finished game gives you 5 Pump It Coins.</span><span lang="ru">За каждую пройденную игру — 5 Pump It Coins.</span></li>
+      <li><b><span lang="en">Build a habit</span><span lang="ru">Прививай привычку</span></b> <span lang="en">Come back for a few minutes every day. New questions and moves will be waiting.</span><span lang="ru">Возвращайся каждый день на несколько минут: тебя ждут новые вопросы и движения.</span></li>
+    </ol>
     <div class="cards">
-      <button type="button" class="card d1" data-game="quiz"><i aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M32 36c0-28 40-26 38-2-1 15-19 15-19 28M51 84v1"/></svg></i><b><span lang="en">Family quiz</span><span lang="ru">Семейная викторина</span></b><span><span lang="en">Pick an answer and find out a surprising fact.</span><span lang="ru">Выбери ответ и узнай удивительный факт.</span></span><em><span lang="en">Try three questions</span><span lang="ru">Ответить на 3 вопроса</span> →</em></button>
-      <button type="button" class="card d2" data-game="move"><i aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M50 40v22L36 90M50 62l20 6-4 20M50 44l20 18M50 44L28 28"/><circle cx="50" cy="19" r="7"/></svg></i><b><span lang="en">Brain &amp; body break</span><span lang="ru">Нейрозарядка</span></b><span><span lang="en">Four new moves each time. Your body does one thing, your head another.</span><span lang="ru">Каждый раз четыре новых движения. Тело делает одно, голова — другое.</span></span><em><span lang="en">Try a movement game</span><span lang="ru">Подвигаться</span> →</em></button>
-      <button type="button" class="card d3" data-game="talk"><i aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h72v46H48L30 84V66H14Z"/></svg></i><b><span lang="en">Speak up</span><span lang="ru">Скажи уверенно</span></b><span><span lang="en">Practice a calm, confident reply to teasing.</span><span lang="ru">Учимся спокойно и уверенно отвечать на дразнилки.</span></span><em><span lang="en">Act out a scene</span><span lang="ru">Разыграть сценку</span> →</em></button>
+      <button type="button" class="card d1" data-game="quiz"><i class="who" data-who="quiz" aria-hidden="true"></i><b><span lang="en">Family quiz</span><span lang="ru">Семейная викторина</span></b><span><span lang="en">Pick an answer and find out a surprising fact.</span><span lang="ru">Выбери ответ и узнай удивительный факт.</span></span><em><span lang="en">Try three questions</span><span lang="ru">Ответить на 3 вопроса</span> →</em></button>
+      <button type="button" class="card d2" data-game="move"><i class="who" data-who="move" aria-hidden="true"></i><b><span lang="en">Brain &amp; body break</span><span lang="ru">Нейрозарядка</span></b><span><span lang="en">Four new moves each time. Your body does one thing, your head another.</span><span lang="ru">Каждый раз четыре новых движения. Тело делает одно, голова — другое.</span></span><em><span lang="en">Try a movement game</span><span lang="ru">Подвигаться</span> →</em></button>
+      <button type="button" class="card d3" data-game="talk"><i class="who" data-who="talk" aria-hidden="true"></i><b><span lang="en">Speak up</span><span lang="ru">Скажи уверенно</span></b><span><span lang="en">Practice a calm, confident reply to teasing.</span><span lang="ru">Учимся спокойно и уверенно отвечать на дразнилки.</span></span><em><span lang="en">Act out a scene</span><span lang="ru">Разыграть сценку</span> →</em></button>
     </div>
     <p class="safe"><b><span lang="en">Private by design.</span><span lang="ru">Конфиденциально.</span></b> <span lang="en">No sign-up. We don’t ask for your child’s name, age or photo.</span><span lang="ru">Без регистрации. Мы не спрашиваем имя, возраст или фото ребёнка.</span></p>
-    <a class="plus" href="#premium"><span><b><span lang="en">PumpItKid Premium</span><span lang="ru">PumpItKid Premium</span></b><span lang="en">More quizzes, crafts, cooking together, your child’s progress and a wishlist.</span><span lang="ru">Больше викторин, поделки, готовим вместе, успехи ребёнка и список желаний.</span></span><em><span lang="en">See the subscription</span><span lang="ru">О подписке</span> →</em></a>
+  </div>
+</section>
+
+<section class="inside" id="inside">
+  <div class="wrap">
+    <h2><span lang="en">What’s inside, all free</span><span lang="ru">Что внутри — и всё бесплатно</span></h2>
+    <div class="demo">
+      <div class="stage"><i class="who" data-who="demo" aria-hidden="true"></i>
+        <p><b><span lang="en">Try it right now</span><span lang="ru">Попробуй прямо сейчас</span></b><span lang="en">One hand draws a circle, the other goes up and down. Now say your name backward!</span><span lang="ru">Одна рука рисует круг, другая ходит вверх-вниз. А теперь скажи своё имя задом наперёд!</span></p>
+        <button type="button" class="btn" data-game="move"><span lang="en">Four more like this</span><span lang="ru">Ещё четыре таких</span></button></div>
+      <ul>
+        <li><b><span lang="en">100 quiz questions</span><span lang="ru">100 вопросов викторины</span></b><span lang="en">Animals, the body, space, our Earth, food and inventions. After every answer comes a surprising fact to tell at dinner.</span><span lang="ru">Животные, тело человека, космос, Земля, еда и изобретения. После каждого ответа — удивительный факт, который можно рассказать за ужином.</span></li>
+        <li><b><span lang="en">34 brain &amp; body moves</span><span lang="ru">34 упражнения нейрозарядки</span></b><span lang="en">An animated friend shows each move first. Choose easy or harder. Great between homework and screen time.</span><span lang="ru">Нарисованный друг сначала показывает движение. Можно выбрать «Легко» или «Сложнее». Удобно сделать паузу между уроками.</span></li>
+        <li><b><span lang="en">Confident words</span><span lang="ru">Уверенные слова</span></b><span lang="en">Someone teases you. What do you say? Choose a reply, then stand tall and say it out loud.</span><span lang="ru">Тебя дразнят. Что ответить? Выбери фразу, выпрямись и скажи её вслух.</span></li>
+        <li><b><span lang="en">For kids and grown-ups</span><span lang="ru">Для детей и взрослых</span></b><span lang="en">Play side by side, or quiz each other. In English and in Russian.</span><span lang="ru">Играйте рядом или задавайте вопросы друг другу. На английском и на русском.</span></li>
+      </ul>
+    </div>
+    <a class="plus" href="#premium"><span><b><span lang="en">PumpItKid Premium</span><span lang="ru">PumpItKid Premium</span></b><span lang="en">Logic, memory, Russian, money smarts, saving for a wish and a parent’s page.</span><span lang="ru">Логика, память, русский язык, финансовая грамотность, копилка на мечту и страница родителя.</span></span><em class="btn"><span lang="en">See the subscription</span><span lang="ru">О подписке</span> →</em></a>
   </div>
 </section>
 
 <section class="products" id="products">
   <div class="wrap">
-    <p class="eye"><span lang="en">From our family to yours</span><span lang="ru">От нашей семьи вашей</span></p>
-    <h2><span lang="en">Books &amp; gifts</span><span lang="ru">Книги и подарки</span></h2>
+    <h2><span lang="en">Books &amp; gifts from our family</span><span lang="ru">Книги и подарки от нашей семьи</span></h2>
     <div class="shelf">
       <article>
-        <div class="pic s1"><img src="img/neuro-games.jpg" width="640" height="836" loading="lazy" alt="Neuro Games workbook cover" data-ru="Обложка книги Neuro Games"></div>
-        <h3>Neuro Games</h3>
-        <p><span lang="en">60 puzzles and movement games for ages 6 to 10. Can you solve a maze while building a tower?</span><span lang="ru">60 головоломок и игр с движением для детей 6–10 лет. Сможешь пройти лабиринт и одновременно построить башню?</span></p>
-        <div class="row"><a class="ul" href="https://www.amazon.com/dp/B0HN2FSRKN" target="_blank" rel="noopener"><span lang="en">Buy on Amazon</span><span lang="ru">Купить на Amazon</span> ↗</a><a class="ul" href="https://pumpitkid.com/neuro-games"><span lang="en">Look inside</span><span lang="ru">Что внутри</span> →</a></div>
+        <img src="img/neuro-games.jpg" width="640" height="836" loading="lazy" alt="Neuro Games workbook cover" data-ru="Обложка книги Neuro Games">
+        <div><h3>Neuro Games</h3><p><span lang="en">60 puzzles and movement games, ages 6 to 10.</span><span lang="ru">60 головоломок и игр с движением, 6–10 лет.</span></p><p class="links"><a class="ul" href="https://www.amazon.com/dp/B0HN2FSRKN" target="_blank" rel="noopener"><span lang="en">Buy on Amazon</span><span lang="ru">Купить на Amazon</span> ↗</a><a class="ul" href="https://pumpitkid.com/neuro-games"><span lang="en">Look inside</span><span lang="ru">Что внутри</span> →</a></p></div>
       </article>
       <article>
-        <div class="pic s2"><img src="img/elijah.jpg" width="700" height="700" loading="lazy" alt="Elijah Knows Best! book cover" data-ru="Обложка книги Elijah Knows Best!"></div>
-        <h3>Elijah Knows Best!</h3>
-        <p><span lang="en">13 spectacularly bad soccer tips. How many will your coach recognize?</span><span lang="ru">13 ужасно вредных футбольных советов. Сколько из них узнает ваш тренер?</span></p>
-        <div class="row"><a class="ul" href="https://www.amazon.com/dp/B0HXR9ZM4F" target="_blank" rel="noopener"><span lang="en">Buy on Amazon</span><span lang="ru">Купить на Amazon</span> ↗</a><a class="ul" href="https://pumpitkid.com/ElijahSoccerTips" target="_blank" rel="noopener"><span lang="en">Peek inside</span><span lang="ru">Заглянуть</span> ↗</a></div>
+        <img src="img/elijah.jpg" width="700" height="700" loading="lazy" alt="Elijah Knows Best! book cover" data-ru="Обложка книги Elijah Knows Best!">
+        <div><h3>Elijah Knows Best!</h3><p><span lang="en">13 spectacularly bad soccer tips.</span><span lang="ru">13 ужасно вредных футбольных советов.</span></p><p class="links"><a class="ul" href="https://www.amazon.com/dp/B0HXR9ZM4F" target="_blank" rel="noopener"><span lang="en">Buy on Amazon</span><span lang="ru">Купить на Amazon</span> ↗</a><a class="ul" href="https://pumpitkid.com/ElijahSoccerTips"><span lang="en">Peek inside</span><span lang="ru">Заглянуть</span> →</a></p></div>
       </article>
       <article>
-        <div class="pic s3"><img src="img/candle-stories.jpg" width="1002" height="780" loading="lazy" alt="100 Days to a New Me, tracker and journal by Alisa Milos" data-ru="«100 Days to a New Me», трекер и дневник Алисы Милос"></div>
-        <h3>Candle Stories</h3>
-        <p><span lang="en">The Light of New Habit: a gift box with a candle and the journal 100 Days to a New Me, for starting one small family ritual.</span><span lang="ru">The Light of New Habit: подарочная коробка со свечой и дневником «100 Days to a New Me», чтобы начать один маленький семейный ритуал.</span></p>
-        <p class="soon"><span lang="en">In development</span><span lang="ru">В разработке</span></p>
+        <img src="img/candle-stories.jpg" width="1002" height="780" loading="lazy" alt="100 Days to a New Me, tracker and journal by Alisa Milos" data-ru="«100 Days to a New Me», трекер и дневник Алисы Милос">
+        <div><h3>Candle Stories</h3><p><span lang="en">A gift box with a candle and a habit journal.</span><span lang="ru">Подарочная коробка со свечой и дневником привычек.</span></p><p class="links"><b><span lang="en">In production</span><span lang="ru">В производстве</span></b></p></div>
       </article>
     </div>
     <p class="next"><b><span lang="en">In the works:</span><span lang="ru">Готовим:</span></b> <span lang="en">Microbot Under Your Skin, a science fiction adventure inside the human body.</span><span lang="ru">«Микробот в твоём теле», фантастическое приключение внутри человека.</span></p>
+  </div>
+</section>
+
+<section class="again">
+  <div class="wrap">
+    <h2><span lang="en">Let’s play! Let’s move! Let’s talk!</span><span lang="ru">Играем! Двигаемся! Говорим!</span></h2>
+    <p class="lead"><span lang="en">One game takes just a few minutes. Which one is next?</span><span lang="ru">Одна игра — всего несколько минут. Какая следующая?</span></p>
+    <div class="trio">
+      <button type="button" data-game="quiz"><i class="who" data-who="quiz" aria-hidden="true"></i><span class="btn"><span lang="en">Take the quiz</span><span lang="ru">Викторина</span></span></button>
+      <button type="button" data-game="move"><i class="who" data-who="move" aria-hidden="true"></i><span class="btn"><span lang="en">Get moving</span><span lang="ru">Нейрозарядка</span></span></button>
+      <button type="button" data-game="talk"><i class="who" data-who="talk" aria-hidden="true"></i><span class="btn"><span lang="en">Speak up</span><span lang="ru">Скажи уверенно</span></span></button>
+    </div>
   </div>
 </section>
 </main>
@@ -115,12 +141,13 @@
       <div class="pro">
         <h2><span lang="en">Premium, coming later</span><span lang="ru">Premium, скоро</span></h2>
         <ul>
-        <li><b><span lang="en">More quizzes and games</span><span lang="ru">Больше викторин и игр</span></b><span lang="en">New themes and harder levels</span><span lang="ru">Новые темы и уровни посложнее</span></li>
-        <li><b><span lang="en">Crafts</span><span lang="ru">Поделки</span></b><span lang="en">Step by step, with things you have at home</span><span lang="ru">По шагам, из того, что есть дома</span></li>
-        <li><b><span lang="en">Cooking together</span><span lang="ru">Готовим вместе</span></b><span lang="en">Simple recipes for a child and a grown-up</span><span lang="ru">Простые рецепты для ребёнка и взрослого</span></li>
-        <li><b><span lang="en">Progress</span><span lang="ru">Успехи ребёнка</span></b><span lang="en">A parent’s page that shows what your child has done</span><span lang="ru">Страница для родителей: что ребёнок уже сделал</span></li>
-        <li><b><span lang="en">Wishlist and saving</span><span lang="ru">Список желаний и копилка</span></b><span lang="en">Save coins for a goal that parents choose</span><span lang="ru">Копить монетки на цель, которую назначают родители</span></li>
-        <li><b><span lang="en">Money smarts</span><span lang="ru">Финансовая грамотность</span></b><span lang="en">Learn to plan, save and choose</span><span lang="ru">Учимся планировать, копить и выбирать</span></li>
+        <li><b><span lang="en">Logic, five levels</span><span lang="ru">Логика, пять уровней</span></b><span lang="en">Patterns, number rows, odd one out and comparisons, a little harder each time</span><span lang="ru">Закономерности, ряды чисел, лишняя фигура, сравнения: чем дальше, тем сложнее</span></li>
+        <li><b><span lang="en">Memory training</span><span lang="ru">Тренировка памяти</span></b><span lang="en">Remember the pictures, repeat the lights in reverse</span><span lang="ru">Запомнить картинки, повторить огоньки в обратном порядке</span></li>
+        <li><b><span lang="en">Russian language</span><span lang="ru">Русский язык</span></b><span lang="en">Three levels: just starting, first words, and richer speech for kids who speak well</span><span lang="ru">Три уровня: ещё не говорит, учит первые слова, говорит хорошо и обогащает речь</span></li>
+        <li><b><span lang="en">Money smarts</span><span lang="ru">Финансовая грамотность</span></b><span lang="en">Short questions about planning, saving and choosing</span><span lang="ru">Короткие вопросы о том, как планировать, копить и выбирать</span></li>
+        <li><b><span lang="en">Habits and reading</span><span lang="ru">Привычки и чтение</span></b><span lang="en">A daily habit and a book you choose. A parent confirms, the child earns coins</span><span lang="ru">Привычка на каждый день и книга, которые выбираете вы. Родитель подтверждает, ребёнок получает монетки</span></li>
+        <li><b><span lang="en">Saving for a wish</span><span lang="ru">Копилка на мечту</span></b><span lang="en">Your child picks a wish, you approve it, and the coins add up day by day</span><span lang="ru">Ребёнок выбирает желание, вы одобряете, и монетки копятся день за днём</span></li>
+        <li><b><span lang="en">Parent’s page</span><span lang="ru">Страница родителя</span></b><span lang="en">See what your child did this week</span><span lang="ru">Видно, чем ребёнок занимался на этой неделе</span></li>
         </ul>
         <p class="soon"><span lang="en">Subscriptions aren’t open yet</span><span lang="ru">Подписка пока не открыта</span></p>
       </div>
@@ -191,6 +218,6 @@
 <footer><div class="wrap"><span>© 2026 PumpItKid · Coddy NY Corp</span><a href="#about"><span lang="en">About us</span><span lang="ru">О нас</span></a><a href="#home"><span lang="en">Back to top</span><span lang="ru">Наверх</span> ↑</a></div></footer>
 
 <dialog id="dlg" aria-labelledby="dt"><button type="button" class="x" aria-label="Close">×</button><div id="dbody"></div></dialog>
-<script src="questions.js"></script><script src="moves.js"></script><script src="app.js"></script>
+<script src="questions.js?v=202612282029"></script><script src="moves.js?v=202612282029"></script><script src="app.js?v=202612282029"></script>
 </body>
 </html>
