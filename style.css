@@ -69,7 +69,7 @@ section{padding:clamp(56px,8vw,104px) 0}
 .safe{margin:26px 0 6px;color:var(--navy)}
 .products{padding:clamp(36px,5vw,60px) 0}.products h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:.7em}
 .shelf article{display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:start}.shelf img{width:84px;border-radius:6px;box-shadow:0 4px 10px #1f2a4a2b}
-.shelf h3{font-size:19px}.shelf p{font-size:16px;line-height:1.4;margin:3px 0 0}.links{display:flex;flex-wrap:wrap;gap:0 16px}.links .ul{padding:8px 0}.links b{padding:8px 0;color:var(--navy)}
+.shelf .kid{width:84px;height:140px;margin-top:-6px;border-radius:0;box-shadow:none}.shelf h3{font-size:19px}.shelf p{font-size:16px;line-height:1.4;margin:3px 0 0}.links{display:flex;flex-wrap:wrap;gap:0 16px}.links .ul{padding:8px 0}.links b{padding:8px 0;color:var(--navy)}
 .soon{font-weight:800;color:var(--navy);margin-top:auto!important;padding:10px 0;margin-bottom:0!important}
 .next{margin:22px 0 0;font-size:16px}
 
